@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="Rohit | AI & ML Systems Researcher // Developer // Hacker" width="100%"/>
+</p>
+
 # Hi, I'm Rohit 👋
 
 **Independent AI & ML Systems Researcher** · B.E. Computer Science & Engineering, Chandigarh University (2026)
