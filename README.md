@@ -1,40 +1,29 @@
-// SPDX-License-Identifier: MIT
-pragma solidity 0.8.18;
+# Hi, I'm Rohit 👋
 
-/*
-       REQUIREMENTS
-    1. Your contract will have public variables that store the details about your coin (Token Name, Token Abbrv., Total Supply)
-    2. Your contract will have a mapping of addresses to balances (address => uint)
-    3. You will have a mint function that takes two parameters: an address and a value. 
-       The function then increases the total supply by that number and increases the balance 
-       of the “sender” address by that amount
-    4. Your contract will have a burn function, which works the opposite of the mint function, as it will destroy tokens. 
-       It will take an address and value just like the mint functions. It will then deduct the value from the total supply 
-       and from the balance of the “sender”.
-    5. Lastly, your burn function should have conditionals to make sure the balance of "sender" is greater than or equal 
-       to the amount that is supposed to be burned.
-*/
+**Independent AI & ML Systems Researcher** · B.E. Computer Science & Engineering, Chandigarh University (2026)
 
-contract MyToken {
-    // public variables here
-    string public tokenName = "Rohit Brar";
-    string public tokenAbbrv = "RB";
-    uint256 public totalSupply = 0;
+I work on systems design, AI/ML research, and the occasional hardware project, mostly around making large models cheaper to serve and harder to fool.
 
-    // mapping variable here
-    mapping(address => uint256) public balances;
+---
 
-    // mint function
-    function mint(address _address, uint _val) public {
-        totalSupply += _val;
-        balances[_address] += _val;
-    }
+## 📄 Research
 
-    // burn function
-    function burn(address _address, uint _val) public {
-        if (balances[_address] >= _val) {
-        totalSupply -= _val;
-        balances[_address] -= _val;
-        }
-    }
-}
+| Project | What it is | Links |
+|---|---|---|
+| **TRIAGE** | Two-tier LLM serving with escalation: route easy requests to a small model, escalate the hard ones | [arXiv:2611.01174](https://arxiv.org/abs/2611.01174) · [Live demo](https://triage-o6q3.onrender.com) · [HF Papers](https://huggingface.co/papers/2611.01174) |
+| **IGCA (Zero-Gated Cross-Attention)** | Gated cross-attention architecture | [arXiv:2611.01116](https://arxiv.org/abs/2611.01116) |
+| **GIB-15K: The Illusion of Grounding** | Multimodal RAG hallucination benchmark that stress-tests vision-language models under retrieval noise, visual degradation, and cross-modal conflict | Preprint coming soon |
+
+## 🛠️ Other projects
+
+- **ShadowSync**: cross-site tracking / device-fingerprinting privacy-audit simulator
+- **prescription-ai**: OCR and entity extraction pipeline for medical prescriptions
+- **NFT-MINTING-PROJECT** and Solidity coursework (ERC-20 style token with mint/burn)
+
+## 🧰 Tech
+
+`Python` · `PyTorch` · `Rust` · `JavaScript` · `Solidity` · `Linux`
+
+## 🔗 Find me
+
+[ORCID](https://orcid.org/0009-0002-4758-0965) · [arXiv](https://arxiv.org/a/rm_b_1) · [Hugging Face](https://huggingface.co/earlybird-Basav)
