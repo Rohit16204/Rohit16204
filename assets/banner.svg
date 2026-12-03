@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset="0.6" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#0d0a1f"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ff9c"/>
+      <stop offset="0.5" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#b16cff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#00ff9c" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="typeclip"><rect x="60" y="232" width="0" height="30">
+      <animate attributeName="width" values="0;560;560;0" keyTimes="0;0.45;0.9;1" dur="7s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <style>
+      .mono{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace}
+      .rain{fill:#00ff9c;font-size:13px;opacity:.18}
+      .r1{animation:fall 9s linear infinite}
+      .r2{animation:fall 12s linear infinite -4s}
+      .r3{animation:fall 10s linear infinite -7s}
+      @keyframes fall{from{transform:translateY(-320px)}to{transform:translateY(320px)}}
+      .node{fill:#00d4ff;animation:pulse 3s ease-in-out infinite}
+      .n2{animation-delay:-1s}.n3{animation-delay:-2s}
+      @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+      .edge{stroke:#b16cff;stroke-opacity:.25;stroke-width:1}
+      .flow{stroke:url(#neon);stroke-width:1.5;stroke-dasharray:6 10;animation:dash 2s linear infinite}
+      @keyframes dash{to{stroke-dashoffset:-32}}
+      .cursor{animation:blink 1s steps(1) infinite}
+      @keyframes blink{50%{opacity:0}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#grid)"/>
+
+  <!-- binary rain -->
+  <g class="mono rain">
+    <text class="r1" x="700" y="40">1 0 1 1 0 0 1</text>
+    <text class="r2" x="760" y="120">0 1 1 0 1 0 1</text>
+    <text class="r3" x="1130" y="60">1 1 0 1</text>
+    <text class="r1" x="1080" y="200">0 1 0 0 1</text>
+    <text class="r2" x="640" y="260">∇ θ ← θ − η∇L</text>
+    <text class="r3" x="980" y="20">softmax(QKᵀ/√d)V</text>
+  </g>
+
+  <!-- neural net -->
+  <g transform="translate(820,60)">
+    <g>
+      <line class="edge" x1="0" y1="20" x2="120" y2="0"/><line class="edge" x1="0" y1="20" x2="120" y2="100"/>
+      <line class="edge" x1="0" y1="100" x2="120" y2="0"/><line class="edge" x1="0" y1="100" x2="120" y2="200"/>
+      <line class="edge" x1="0" y1="180" x2="120" y2="100"/><line class="edge" x1="0" y1="180" x2="120" y2="200"/>
+      <line class="edge" x1="120" y1="0" x2="240" y2="60"/><line class="edge" x1="120" y1="100" x2="240" y2="60"/>
+      <line class="edge" x1="120" y1="100" x2="240" y2="140"/><line class="edge" x1="120" y1="200" x2="240" y2="140"/>
+      <path class="flow" d="M0 20 L120 100 L240 60" fill="none"/>
+      <path class="flow" d="M0 180 L120 200 L240 140" fill="none"/>
+    </g>
+    <g filter="url(#glow)">
+      <circle class="node" cx="0" cy="20" r="7"/><circle class="node n2" cx="0" cy="100" r="7"/><circle class="node n3" cx="0" cy="180" r="7"/>
+      <circle class="node n3" cx="120" cy="0" r="7"/><circle class="node" cx="120" cy="100" r="7"/><circle class="node n2" cx="120" cy="200" r="7"/>
+      <circle class="node n2" cx="240" cy="60" r="8" style="fill:#00ff9c"/><circle class="node" cx="240" cy="140" r="8" style="fill:#b16cff"/>
+    </g>
+  </g>
+
+  <!-- terminal header -->
+  <g transform="translate(60,48)">
+    <circle cx="0" cy="0" r="6" fill="#ff5f56"/><circle cx="20" cy="0" r="6" fill="#ffbd2e"/><circle cx="40" cy="0" r="6" fill="#27c93f"/>
+    <text class="mono" x="64" y="5" fill="#5c6b8a" font-size="14">rohit@research:~$ whoami</text>
+  </g>
+
+  <!-- name -->
+  <text class="mono" x="58" y="140" font-size="68" font-weight="700" fill="url(#neon)" filter="url(#glow)">ROHIT</text>
+  <text class="mono" x="62" y="180" font-size="20" fill="#c9d6ff">AI &amp; ML Systems Researcher<tspan fill="#5c6b8a">&#160;//&#160;</tspan>Developer<tspan fill="#5c6b8a">&#160;//&#160;</tspan>Hacker</text>
+  <text class="mono" x="62" y="208" font-size="14" fill="#5c6b8a">LLM serving · multimodal grounding · attention architectures</text>
+
+  <!-- typing line -->
+  <g clip-path="url(#typeclip)">
+    <text class="mono" x="62" y="252" font-size="18" fill="#00ff9c">&gt; build --models faster --hallucinate never_</text>
+  </g>
+  <rect class="cursor" x="62" y="238" width="10" height="18" fill="#00ff9c" opacity="0.8">
+    <animate attributeName="x" values="62;522;522;62" keyTimes="0;0.45;0.9;1" dur="7s" repeatCount="indefinite"/>
+  </rect>
+
+  <rect x="0" y="316" width="1200" height="4" fill="url(#neon)"/>
+</svg>
