@@ -8,7 +8,7 @@
 
 I work on systems design, AI/ML research, and the occasional hardware project, mostly around making large models cheaper to serve and harder to fool.
 
-**Focus:** LLM serving (routing, KV-cache reuse, model cascades) · multimodal grounding & hallucination benchmarks
+**Focus:** LLM serving (routing, KV-cache reuse, model cascades) · AI-agent security · multimodal grounding & hallucination benchmarks
 
 ---
 
@@ -22,6 +22,16 @@ A tested discrete-event simulator of prefix-cache-aware routing (SGLang / Dynamo
 - With several router replicas, every KV-event-free approach loses ~⅓ of cache hits. Past one replica, turn on KV events.
 
 `Python` · `discrete-event simulation` · `hypothesis` property tests · CI on 3.10–3.13
+
+## 🛡️ Featured: [winnowgate](https://github.com/Rohit16204/winnowgate)
+
+**A provenance-tracking firewall for AI agents, in Rust.** It sits between an LLM agent and its MCP tools, fingerprints every tool result with winnowing, labels it (confidentiality × integrity), and blocks a tool call when secret data is about to leave or a poisoned web page is choosing the recipient. No changes to the agent needed.
+
+- Leaks of ≥ 96 chars caught **87–94%** of the time through base64, hex, URL-encoding, homoglyphs, zero-width chars, leetspeak and rot13. Canary/regex baselines catch ≤ 10%.
+- **0.10%** false positives, thanks to background masking and offset-consistent (BLAST-style) evidence
+- Provable guarantee checked by property tests: any copied run ≥ 23 canonical chars is detected
+
+`Rust` · `MCP / JSON-RPC` · `information-flow control` · `proptest` + end-to-end proxy tests
 
 
 ## 📄 Research
@@ -40,7 +50,7 @@ A tested discrete-event simulator of prefix-cache-aware routing (SGLang / Dynamo
 
 ## 🧰 Tech
 
-`Python` · `PyTorch` · `Rust` · `JavaScript` · `Solidity` · `Linux`
+`Python` · `Rust` · `PyTorch` · `JavaScript` · `Solidity` · `Linux`
 
 ## 🔗 Find me
 
