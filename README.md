@@ -8,7 +8,21 @@
 
 I work on systems design, AI/ML research, and the occasional hardware project, mostly around making large models cheaper to serve and harder to fool.
 
+**Focus:** LLM serving (routing, KV-cache reuse, model cascades) · multimodal grounding & hallucination benchmarks
+
 ---
+
+## ⭐ Featured: [phantomhit](https://github.com/Rohit16204/phantomhit)
+
+**How often does your cache-aware LLM router believe in KV blocks that are already gone?**
+A tested discrete-event simulator of prefix-cache-aware routing (SGLang / Dynamo / llm-d style). It measures the *phantom-hit rate*, the share of believed-cached prefix that was already evicted, and fixes it without KV events:
+
+- Naive router ledgers are wrong about **52%** of believed-cached tokens, which costs **+47% p99 TTFT**
+- A capacity-aware shadow LRU with `usage.cached_tokens` feedback cuts phantom hits to **0.8%**, with p99 within **2%** of an oracle
+- With several router replicas, every KV-event-free approach loses ~⅓ of cache hits. Past one replica, turn on KV events.
+
+`Python` · `discrete-event simulation` · `hypothesis` property tests · CI on 3.10–3.13
+
 
 ## 📄 Research
 
@@ -22,7 +36,7 @@ I work on systems design, AI/ML research, and the occasional hardware project, m
 
 - **ShadowSync**: cross-site tracking / device-fingerprinting privacy-audit simulator
 - **prescription-ai**: OCR and entity extraction pipeline for medical prescriptions
-- **NFT-MINTING-PROJECT** and Solidity coursework (ERC-20 style token with mint/burn)
+- **Earlier coursework**: Solidity tokens (ERC-20 style mint/burn) and an NFT-minting simulation
 
 ## 🧰 Tech
 
