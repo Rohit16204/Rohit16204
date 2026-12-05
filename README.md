@@ -8,7 +8,7 @@
 
 I work on systems design, AI/ML research, and the occasional hardware project, mostly around making large models cheaper to serve and harder to fool.
 
-**Focus:** LLM serving (routing, KV-cache reuse, model cascades) · AI-agent security · multimodal grounding & hallucination benchmarks
+**Focus:** LLM serving (routing, KV-cache reuse, model cascades) · AI-agent & virtualization security · multimodal grounding & hallucination benchmarks
 
 ---
 
@@ -32,6 +32,16 @@ A tested discrete-event simulator of prefix-cache-aware routing (SGLang / Dynamo
 - Provable guarantee checked by property tests: any copied run ≥ 23 canonical chars is detected
 
 `Rust` · `MCP / JSON-RPC` · `information-flow control` · `proptest` + end-to-end proxy tests
+
+## 🖥️ Featured: [hyperpath](https://github.com/Rohit16204/hyperpath)
+
+**Attack paths, ransomware blast radius and verified fix plans for VMware vSphere / ESXi.** It reads a vCenter through VMware's official pyVmomi SDK (read-only), resolves *effective* privileges using vSphere's precedence rules, and turns them into takeover and ransomware capabilities. That includes the AD ↔ vSphere loop where console access to a domain-controller VM means owning vCenter.
+
+- Shows **who can become vCenter admin who shouldn't**, hop by hop, and **how many VMs each principal could encrypt or delete**
+- **Minimum-cut fix plan** mapped back to real permission assignments and **re-verified** after every change (in the demo, 3 removals cut all 20 paths)
+- 10 ESXi checks aimed at the hypervisor-ransomware playbook (`execInstalledOnly`, lockdown, SSH, syslog…) plus a BloodHound OpenGraph export
+
+`Python` · `pyVmomi` · `graph min-cut` · `hypothesis` · CI end-to-end against **VMware vcsim**
 
 
 ## 📄 Research
