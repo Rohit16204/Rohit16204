@@ -44,6 +44,16 @@ A tested discrete-event simulator of prefix-cache-aware routing (SGLang / Dynamo
 `Python` · `pyVmomi` · `graph min-cut` · `hypothesis` · CI end-to-end against **VMware vcsim**
 
 
+## 🔑 Featured: [jwt-security-analyzer](https://github.com/Rohit16204/jwt-security-analyzer)
+
+**An auditor for JSON Web Tokens that works with or without the key.** Without a key it statically audits the header, claims and structure; with a key it verifies the signature and catches the attacks people actually ship.
+
+- Flags `alg=none` (and mixed-case bypasses), missing/over-long expiry, header-injection vectors (`jwk`/`jku`/`x5u`, `kid` traversal & SQLi), secrets leaked into the payload, and default/example signing secrets
+- Verifies **HS/RS/PS/ES/EdDSA** signatures and detects **RS/ES→HS algorithm confusion** (CVE-2016-5431) — a forged HMAC token that validates against the public key
+- Severity-ranked findings with fixes + a 0–100 score; outputs text, JSON, HTML and **SARIF**; ships a CLI, a GitHub Action, and a **[client-side browser demo](https://rohit16204.github.io/jwt-security-analyzer/)** that never uploads the token
+
+`Python` · `cryptography` (RSA/EC/EdDSA) · stdlib-only core · `pytest` · CI on 3.9–3.13
+
 ## 📄 Research
 
 | Project | What it is | Links |
