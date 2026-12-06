@@ -54,6 +54,16 @@ A tested discrete-event simulator of prefix-cache-aware routing (SGLang / Dynamo
 
 `Python` · `cryptography` (RSA/EC/EdDSA) · stdlib-only core · `pytest` · CI on 3.9–3.13
 
+## 🛡️ Featured: [agentward](https://github.com/Rohit16204/agentward)
+
+**A security scanner for the thing that configures your AI coding agent.** An agent's own config is an attack surface — MCP servers run code and feed results back into the model, `settings.json` can auto-approve tools, hooks run shell on every event, and `CLAUDE.md`/`AGENTS.md`/skills are loaded as trusted instructions. agentward audits all of it statically.
+
+- Catches **prompt-injection** in instruction files (ignore-previous, disable-safety, hide-from-user, exfiltrate-secrets, spoofed "system" blocks, invisible/bidi chars), **risky MCP servers** (unpinned `npx -y`, `bash -c` launchers, remote endpoints), **dangerous permissions** (`bypassPermissions`, `Bash(*)`, auto-enabled MCP), **insecure hooks** (pipe-to-shell, base64-exec, `rm -rf`), and **leaked secrets**
+- Posture score + A–F grade, with severity, file/line and a fix per finding; outputs text, JSON, **SARIF** and HTML; ships a CLI, a GitHub Action, and a **[client-side browser demo](https://rohit16204.github.io/agentward/)**
+- The anti-ECC: where big harnesses bury a scanner inside thousands of files, this is one small, dependency-free, auditable tool that runs in CI
+
+`Python` · stdlib-only · `pytest` · CI on 3.9–3.13
+
 ## 📄 Research
 
 | Project | What it is | Links |
